@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PestGuard — Pest Control Request Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <div>
+          <h1>PestGuard</h1>
+          <p class="subtitle">Community Pest Control Request &amp; Treatment Tracker</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Request statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-pending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-scheduled">0</span>
+          <span class="stat-label">Scheduled</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-treated">0</span>
+          <span class="stat-label">Treated</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Request Pest Control</h2>
+      <form id="pest-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="requester-name">Requester Name <span class="required">*</span></label>
+            <input type="text" id="requester-name" name="requesterName" placeholder="e.g., Ritu Verma" required />
+          </div>
+          <div class="form-group">
+            <label for="unit-location">Unit / Location <span class="required">*</span></label>
+            <input type="text" id="unit-location" name="unitLocation" placeholder="e.g., Block C, Flat 104" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pest-type">Pest Type</label>
+            <select id="pest-type" name="pestType">
+              <option value="Rodents">Rodents</option>
+              <option value="Cockroaches">Cockroaches</option>
+              <option value="Termites">Termites</option>
+              <option value="Mosquitoes">Mosquitoes</option>
+              <option value="Ants / Wasps">Ants / Wasps</option>
+              <option value="Bed Bugs">Bed Bugs</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="infestation-level">Infestation Level</label>
+            <select id="infestation-level" name="infestationLevel">
+              <option value="Low">Low</option>
+              <option value="Moderate" selected>Moderate</option>
+              <option value="High">High</option>
+              <option value="Severe">Severe</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="preferred-date">Preferred Date <span class="required">*</span></label>
+          <input type="date" id="preferred-date" name="preferredDate" required />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Details / Affected Areas <span class="required">*</span></label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Describe where pests were spotted, entry points, or pet safety notes..." required></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Pest Control Requests</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search unit, pest type, or notes..." aria-label="Search requests" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Treated">Treated</option>
+          </select>
+          <select id="filter-pest" aria-label="Filter by pest type">
+            <option value="All">All Pests</option>
+            <option value="Rodents">Rodents</option>
+            <option value="Cockroaches">Cockroaches</option>
+            <option value="Termites">Termites</option>
+            <option value="Mosquitoes">Mosquitoes</option>
+            <option value="Ants / Wasps">Ants / Wasps</option>
+            <option value="Bed Bugs">Bed Bugs</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="requests-list" class="requests-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
