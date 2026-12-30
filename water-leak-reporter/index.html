@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaWatch — Residential Water Leak Reporter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <div>
+          <h1>AquaWatch</h1>
+          <p class="subtitle">Residential Water Leakage Reporting &amp; Tracking</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Report statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill stat-open">
+          <span class="stat-value" id="stat-open">0</span>
+          <span class="stat-label">Open</span>
+        </div>
+        <div class="stat-pill stat-progress">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill stat-resolved">
+          <span class="stat-value" id="stat-resolved">0</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Report a Water Leak</h2>
+      <form id="leak-form" novalidate>
+        <div class="form-group">
+          <label for="reporter-name">Reporter Name <span class="required">*</span></label>
+          <input type="text" id="reporter-name" name="reporterName" placeholder="e.g., Priya Sharma" required />
+        </div>
+
+        <div class="form-group">
+          <label for="reporter-contact">Contact Phone / Flat No.</label>
+          <input type="text" id="reporter-contact" name="reporterContact" placeholder="e.g., +91 98765 43210 / Flat 302" />
+        </div>
+
+        <div class="form-group">
+          <label for="location">Residential Area / Street / Block <span class="required">*</span></label>
+          <input type="text" id="location" name="location" placeholder="e.g., Greenview Apartments, Block B, 2nd Floor" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="leak-type">Leak Type <span class="required">*</span></label>
+            <select id="leak-type" name="leakType" required>
+              <option value="">Select type...</option>
+              <option value="Pipe Burst">Pipe Burst</option>
+              <option value="Dripping Tap / Valve">Dripping Tap / Valve</option>
+              <option value="Underground Seepage">Underground Seepage</option>
+              <option value="Overhead Tank Overflow">Overhead Tank Overflow</option>
+              <option value="Water Meter Leak">Water Meter Leak</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="severity">Severity <span class="required">*</span></label>
+            <select id="severity" name="severity" required>
+              <option value="Low">Low (Slow drip)</option>
+              <option value="Medium" selected>Medium (Steady leak)</option>
+              <option value="High">High (Continuous flow)</option>
+              <option value="Critical">Critical (Flooding / Burst)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea id="description" name="description" rows="3" placeholder="Describe the leak location, water pressure, and any visible damage..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Attach Photo (Optional)</label>
+          <input type="file" id="photo" name="photo" accept="image/*" />
+          <div id="photo-preview-container" class="photo-preview hidden">
+            <img id="photo-preview" src="" alt="Leak preview" />
+            <button type="button" id="remove-photo" class="btn-text">Remove photo</button>
+          </div>
+        </div>
+
+        <div id="form-error" class="form-error hidden" role="alert"></div>
+
+        <button type="submit" class="btn-primary">Submit Leak Report</button>
+      </form>
+    </section>
+
+    <section class="reports-section" aria-labelledby="reports-heading">
+      <div class="reports-header">
+        <h2 id="reports-heading">Reported Leaks</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search area, type, or reporter..." aria-label="Search reports" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select id="filter-severity" aria-label="Filter by severity">
+            <option value="All">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="reports-list" class="reports-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
