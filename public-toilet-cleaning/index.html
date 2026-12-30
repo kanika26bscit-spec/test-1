@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SanitiCare — Public Toilet Cleaning Schedule Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧼</span>
+        <div>
+          <h1>SanitiCare</h1>
+          <p class="subtitle">Public Toilet Cleaning &amp; Hygiene Schedule Manager</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Schedule statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-scheduled">0</span>
+          <span class="stat-label">Scheduled</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Schedule Cleaning</h2>
+      <form id="toilet-form" novalidate>
+        <div class="form-group">
+          <label for="facility-name">Facility / Location <span class="required">*</span></label>
+          <input type="text" id="facility-name" name="facilityName" placeholder="e.g., Central Market Restroom Block A" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cleaning-type">Cleaning Type</label>
+          <select id="cleaning-type" name="cleaningType">
+            <option value="Routine Sanitization">Routine Sanitization</option>
+            <option value="Deep Clean & Descaling">Deep Clean &amp; Descaling</option>
+            <option value="Supply Restock">Supply Restock</option>
+            <option value="Emergency Cleanup">Emergency Cleanup</option>
+            <option value="Plumbing / Fixture Check">Plumbing / Fixture Check</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scheduled-date">Date <span class="required">*</span></label>
+            <input type="date" id="scheduled-date" name="scheduledDate" required />
+          </div>
+          <div class="form-group">
+            <label for="shift-slot">Shift / Time Slot</label>
+            <select id="shift-slot" name="shiftSlot">
+              <option value="Morning (6–10 AM)">Morning (6–10 AM)</option>
+              <option value="Midday (10 AM–2 PM)">Midday (10 AM–2 PM)</option>
+              <option value="Afternoon (2–6 PM)">Afternoon (2–6 PM)</option>
+              <option value="Night (6–10 PM)">Night (6–10 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="attendant">Assigned Attendant / Crew</label>
+          <input type="text" id="attendant" name="attendant" placeholder="e.g., Hygiene Team 1" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes / Supplies Needed</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="e.g., Refill soap dispensers, paper towels, and disinfectant..."></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Add to Schedule</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Cleaning Schedules</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search facility, crew, or notes..." aria-label="Search schedules" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="filter-type" aria-label="Filter by cleaning type">
+            <option value="All">All Types</option>
+            <option value="Routine Sanitization">Routine Sanitization</option>
+            <option value="Deep Clean & Descaling">Deep Clean &amp; Descaling</option>
+            <option value="Supply Restock">Supply Restock</option>
+            <option value="Emergency Cleanup">Emergency Cleanup</option>
+            <option value="Plumbing / Fixture Check">Plumbing / Fixture Check</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="schedules-list" class="schedules-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
