@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenThumb — Community Garden Maintenance Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div>
+          <h1>GreenThumb</h1>
+          <p class="subtitle">Community Garden Maintenance &amp; Volunteer Scheduler</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Schedule statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-scheduled">0</span>
+          <span class="stat-label">Scheduled</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Schedule Garden Task</h2>
+      <form id="garden-form" novalidate>
+        <div class="form-group">
+          <label for="plot-zone">Garden Plot / Zone <span class="required">*</span></label>
+          <input type="text" id="plot-zone" name="plotZone" placeholder="e.g., Herb Beds — North Corner" required />
+        </div>
+
+        <div class="form-group">
+          <label for="task-type">Task Type</label>
+          <select id="task-type" name="taskType">
+            <option value="Watering & Irrigation">Watering &amp; Irrigation</option>
+            <option value="Weeding & Mulching">Weeding &amp; Mulching</option>
+            <option value="Composting & Soil">Composting &amp; Soil</option>
+            <option value="Pruning & Trimming">Pruning &amp; Trimming</option>
+            <option value="Pest Control">Pest Control</option>
+            <option value="Tool Shed & Fence Repair">Tool Shed &amp; Fence Repair</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scheduled-date">Date <span class="required">*</span></label>
+            <input type="date" id="scheduled-date" name="scheduledDate" required />
+          </div>
+          <div class="form-group">
+            <label for="time-slot">Time Slot</label>
+            <select id="time-slot" name="timeSlot">
+              <option value="Early Morning (6–9 AM)">Early Morning (6–9 AM)</option>
+              <option value="Late Morning (9 AM–12 PM)">Late Morning (9 AM–12 PM)</option>
+              <option value="Evening (4–7 PM)">Evening (4–7 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="volunteer-lead">Volunteer / Crew Lead</label>
+          <input type="text" id="volunteer-lead" name="volunteerLead" placeholder="e.g., Maya &amp; Weekend Crew" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes / Tools Needed</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="e.g., Bring watering cans, organic neem spray, and hand trowels..."></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Add to Schedule</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Garden Maintenance Schedule</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search plot, volunteer, or notes..." aria-label="Search tasks" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="filter-type" aria-label="Filter by task type">
+            <option value="All">All Tasks</option>
+            <option value="Watering & Irrigation">Watering &amp; Irrigation</option>
+            <option value="Weeding & Mulching">Weeding &amp; Mulching</option>
+            <option value="Composting & Soil">Composting &amp; Soil</option>
+            <option value="Pruning & Trimming">Pruning &amp; Trimming</option>
+            <option value="Pest Control">Pest Control</option>
+            <option value="Tool Shed & Fence Repair">Tool Shed &amp; Fence Repair</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tasks-list" class="tasks-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
