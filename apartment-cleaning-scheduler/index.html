@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanSlate — Apartment Cleaning Schedule Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧹</span>
+        <div>
+          <h1>CleanSlate</h1>
+          <p class="subtitle">Apartment Cleaning Schedule &amp; Crew Manager</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Schedule statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-scheduled">0</span>
+          <span class="stat-label">Scheduled</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Schedule Cleaning</h2>
+      <form id="schedule-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="unit-number">Unit / Flat No. <span class="required">*</span></label>
+            <input type="text" id="unit-number" name="unitNumber" placeholder="e.g., B-402" required />
+          </div>
+          <div class="form-group">
+            <label for="resident-name">Resident Name <span class="required">*</span></label>
+            <input type="text" id="resident-name" name="residentName" placeholder="e.g., Kavya Nair" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cleaning-type">Cleaning Type</label>
+          <select id="cleaning-type" name="cleaningType">
+            <option value="Standard Clean">Standard Clean</option>
+            <option value="Deep Clean">Deep Clean</option>
+            <option value="Move-Out Clean">Move-Out Clean</option>
+            <option value="Common Area">Common Area</option>
+            <option value="Carpet & Upholstery">Carpet &amp; Upholstery</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="schedule-date">Date <span class="required">*</span></label>
+            <input type="date" id="schedule-date" name="scheduleDate" required />
+          </div>
+          <div class="form-group">
+            <label for="time-slot">Time Slot</label>
+            <select id="time-slot" name="timeSlot">
+              <option value="Morning (8–11 AM)">Morning (8–11 AM)</option>
+              <option value="Midday (11 AM–2 PM)">Midday (11 AM–2 PM)</option>
+              <option value="Afternoon (2–5 PM)">Afternoon (2–5 PM)</option>
+              <option value="Evening (5–8 PM)">Evening (5–8 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="assigned-crew">Assigned Staff / Crew</label>
+          <input type="text" id="assigned-crew" name="assignedCrew" placeholder="e.g., Team Alpha" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Special Instructions</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="e.g., Focus on kitchen appliances, pet-friendly products..."></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Add to Schedule</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Cleaning Schedules</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search unit, resident, crew..." aria-label="Search schedules" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="filter-type" aria-label="Filter by cleaning type">
+            <option value="All">All Types</option>
+            <option value="Standard Clean">Standard Clean</option>
+            <option value="Deep Clean">Deep Clean</option>
+            <option value="Move-Out Clean">Move-Out Clean</option>
+            <option value="Common Area">Common Area</option>
+            <option value="Carpet & Upholstery">Carpet &amp; Upholstery</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="schedules-list" class="schedules-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
