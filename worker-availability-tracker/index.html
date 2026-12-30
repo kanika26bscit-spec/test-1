@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrewSync — Maintenance Worker Availability Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">👷</span>
+        <div>
+          <h1>CrewSync</h1>
+          <p class="subtitle">Maintenance Worker Availability &amp; Shift Tracker</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Worker statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-available">0</span>
+          <span class="stat-label">Available</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-onjob">0</span>
+          <span class="stat-label">On Job</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-offduty">0</span>
+          <span class="stat-label">Off Duty</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add Maintenance Worker</h2>
+      <form id="worker-form" novalidate>
+        <div class="form-group">
+          <label for="worker-name">Worker Name <span class="required">*</span></label>
+          <input type="text" id="worker-name" name="workerName" placeholder="e.g., Manoj Kumar" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="trade">Trade / Specialty</label>
+            <select id="trade" name="trade">
+              <option value="Plumber">Plumber</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="HVAC Tech">HVAC Tech</option>
+              <option value="General Maintenance">General Maintenance</option>
+              <option value="Grounds & Cleaning">Grounds &amp; Cleaning</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g., 9876543210" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="shift">Shift</label>
+          <select id="shift" name="shift">
+            <option value="Morning (6 AM–2 PM)">Morning (6 AM–2 PM)</option>
+            <option value="Day (9 AM–5 PM)" selected>Day (9 AM–5 PM)</option>
+            <option value="Evening (2–10 PM)">Evening (2–10 PM)</option>
+            <option value="On-Call 24/7">On-Call 24/7</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="assignment">Current Zone / Assignment</label>
+          <input type="text" id="assignment" name="assignment" placeholder="e.g., Tower A &amp; B" />
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Add Worker</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Worker Roster</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search name, trade, or zone..." aria-label="Search workers" />
+          <select id="filter-status" aria-label="Filter by availability">
+            <option value="All">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="On Job">On Job</option>
+            <option value="Off Duty">Off Duty</option>
+          </select>
+          <select id="filter-trade" aria-label="Filter by trade">
+            <option value="All">All Trades</option>
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="HVAC Tech">HVAC Tech</option>
+            <option value="General Maintenance">General Maintenance</option>
+            <option value="Grounds & Cleaning">Grounds &amp; Cleaning</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="workers-list" class="workers-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
