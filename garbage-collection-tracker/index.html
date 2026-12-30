@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack — Garbage Collection &amp; Maintenance Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">♻️</span>
+        <div>
+          <h1>EcoTrack</h1>
+          <p class="subtitle">Garbage Collection &amp; Bin Maintenance Tracker</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Task statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-pending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Log Collection / Maintenance</h2>
+      <form id="garbage-form" novalidate>
+        <div class="form-group">
+          <label for="zone-block">Zone / Block <span class="required">*</span></label>
+          <input type="text" id="zone-block" name="zoneBlock" placeholder="e.g., Block A - North Gate" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-category">Category</label>
+            <select id="task-category" name="taskCategory">
+              <option value="Regular Collection">Regular Collection</option>
+              <option value="Overflowing Bin">Overflowing Bin</option>
+              <option value="Bin Repair / Replacement">Bin Repair / Replacement</option>
+              <option value="Hazardous Waste">Hazardous Waste</option>
+              <option value="Recycling Pickup">Recycling Pickup</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-date">Scheduled Date <span class="required">*</span></label>
+            <input type="date" id="task-date" name="taskDate" required />
+          </div>
+          <div class="form-group">
+            <label for="assigned-crew">Crew / Vehicle</label>
+            <input type="text" id="assigned-crew" name="assignedCrew" placeholder="e.g., Truck #4" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Details / Notes <span class="required">*</span></label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Describe bin condition, waste volume, or access notes..." required></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Add Task</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Collection &amp; Maintenance Log</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search zone, crew, or notes..." aria-label="Search tasks" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Regular Collection">Regular Collection</option>
+            <option value="Overflowing Bin">Overflowing Bin</option>
+            <option value="Bin Repair / Replacement">Bin Repair / Replacement</option>
+            <option value="Hazardous Waste">Hazardous Waste</option>
+            <option value="Recycling Pickup">Recycling Pickup</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tasks-list" class="tasks-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
