@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCare — Community Maintenance Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🔔</span>
+        <div>
+          <h1>SmartCare</h1>
+          <p class="subtitle">Smart Maintenance Scheduler with Notifications &amp; Auto-Reminders</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" id="enable-notif-btn" class="btn btn-notif">Enable Browser Alerts</button>
+        <div class="stats-bar" aria-label="Task statistics">
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-scheduled">0</span>
+            <span class="stat-label">Scheduled</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-due">0</span>
+            <span class="stat-label">Due Soon</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="stat-completed">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="notifications-banner" class="notifications-banner" aria-live="polite" hidden></div>
+  </div>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Schedule Maintenance Request</h2>
+      <form id="smart-form" novalidate>
+        <div class="form-group">
+          <label for="task-title">Request / Task Title <span class="required">*</span></label>
+          <input type="text" id="task-title" name="taskTitle" placeholder="e.g., Inspect Main Pump Valve" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="location">Location / Unit <span class="required">*</span></label>
+            <input type="text" id="location" name="location" placeholder="e.g., Block B Pump Room" required />
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="Plumbing">Plumbing</option>
+              <option value="Electrical">Electrical</option>
+              <option value="HVAC">HVAC</option>
+              <option value="Grounds">Grounds</option>
+              <option value="Elevator">Elevator</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="due-datetime">Scheduled Date &amp; Time <span class="required">*</span></label>
+            <input type="datetime-local" id="due-datetime" name="dueDatetime" required />
+          </div>
+          <div class="form-group">
+            <label for="reminder-lead">Auto-Reminder</label>
+            <select id="reminder-lead" name="reminderLead">
+              <option value="15">15 mins before</option>
+              <option value="60" selected>1 hour before</option>
+              <option value="1440">1 day before</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="assigned-crew">Assigned Crew</label>
+          <input type="text" id="assigned-crew" name="assignedCrew" placeholder="e.g., Rapid Response Team" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Additional instructions or checklist..."></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Schedule &amp; Set Reminder</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Tracked Requests &amp; Reminders</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search title, location, or crew..." aria-label="Search requests" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electrical">Electrical</option>
+            <option value="HVAC">HVAC</option>
+            <option value="Grounds">Grounds</option>
+            <option value="Elevator">Elevator</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tasks-list" class="tasks-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
