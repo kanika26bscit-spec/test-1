@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathGuard — Road &amp; Footpath Damage Reporter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🚶</span>
+        <div>
+          <h1>PathGuard</h1>
+          <p class="subtitle">Damaged Roads &amp; Footpaths Reporting System</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Report statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-reported">0</span>
+          <span class="stat-label">Reported</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-repair">0</span>
+          <span class="stat-label">Under Repair</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-fixed">0</span>
+          <span class="stat-label">Fixed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Report Road / Footpath Damage</h2>
+      <form id="footpath-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reporter-name">Reporter Name <span class="required">*</span></label>
+            <input type="text" id="reporter-name" name="reporterName" placeholder="e.g., Priya Nair" required />
+          </div>
+          <div class="form-group">
+            <label for="reporter-contact">Contact / Email</label>
+            <input type="text" id="reporter-contact" name="reporterContact" placeholder="e.g., 9876543210" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Street / Footpath Location <span class="required">*</span></label>
+          <input type="text" id="location" name="location" placeholder="e.g., Park Street outside Metro Gate 2" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="surface-type">Surface Type</label>
+            <select id="surface-type" name="surfaceType">
+              <option value="Concrete Footpath">Concrete Footpath</option>
+              <option value="Asphalt Road">Asphalt Road</option>
+              <option value="Cobblestone / Pavers">Cobblestone / Pavers</option>
+              <option value="Curb & Ramp">Curb &amp; Ramp</option>
+              <option value="Pedestrian Crossing">Pedestrian Crossing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="damage-type">Damage Type</label>
+            <select id="damage-type" name="damageType">
+              <option value="Uneven / Broken Slab">Uneven / Broken Slab</option>
+              <option value="Pothole">Pothole</option>
+              <option value="Trip Hazard">Trip Hazard</option>
+              <option value="Eroded Shoulder">Eroded Shoulder</option>
+              <option value="Missing Tactile Paving">Missing Tactile Paving</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="severity">Severity</label>
+          <select id="severity" name="severity">
+            <option value="Low">Low</option>
+            <option value="Moderate" selected>Moderate</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span class="required">*</span></label>
+          <textarea id="description" name="description" rows="3" placeholder="Describe the damage, pedestrian/vehicle risk, or accessibility issue..." required></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Submit Report</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Reported Issues</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search location, surface, or details..." aria-label="Search reports" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Reported">Reported</option>
+            <option value="Under Repair">Under Repair</option>
+            <option value="Fixed">Fixed</option>
+          </select>
+          <select id="filter-severity" aria-label="Filter by severity">
+            <option value="All">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="reports-list" class="reports-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
