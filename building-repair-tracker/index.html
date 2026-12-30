@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixFlow — Building Repair Request Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🏢</span>
+        <div>
+          <h1>FixFlow</h1>
+          <p class="subtitle">Building Repair Request &amp; Maintenance Tracker</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Repair statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-open">0</span>
+          <span class="stat-label">Open</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-resolved">0</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Submit Repair Request</h2>
+      <form id="repair-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="requester-name">Requester Name <span class="required">*</span></label>
+            <input type="text" id="requester-name" name="requesterName" placeholder="e.g., Siddharth Roy" required />
+          </div>
+          <div class="form-group">
+            <label for="unit-floor">Unit / Floor <span class="required">*</span></label>
+            <input type="text" id="unit-floor" name="unitFloor" placeholder="e.g., Tower B, 5th Floor" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Repair Category</label>
+            <select id="category" name="category">
+              <option value="Structural / Masonry">Structural / Masonry</option>
+              <option value="Doors & Windows">Doors &amp; Windows</option>
+              <option value="Roofing & Waterproofing">Roofing &amp; Waterproofing</option>
+              <option value="Painting & Plaster">Painting &amp; Plaster</option>
+              <option value="HVAC / Ventilation">HVAC / Ventilation</option>
+              <option value="General Carpentry">General Carpentry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Issue Description <span class="required">*</span></label>
+          <textarea id="description" name="description" rows="3" placeholder="Describe the repair needed, exact location, or safety impact..." required></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Repair Requests</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search unit, category, or details..." aria-label="Search requests" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select id="filter-priority" aria-label="Filter by priority">
+            <option value="All">All Priorities</option>
+            <option value="Urgent">Urgent</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="requests-list" class="requests-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
