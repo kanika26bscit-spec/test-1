@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TankPure — Community Water Tank Cleaning Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛢️</span>
+        <div>
+          <h1>TankPure</h1>
+          <p class="subtitle">Community Water Tank Cleaning &amp; Sanitization Scheduler</p>
+        </div>
+      </div>
+      <div class="stats-bar" aria-label="Cleaning statistics">
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-scheduled">0</span>
+          <span class="stat-label">Scheduled</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-progress">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Schedule Tank Cleaning</h2>
+      <form id="tank-form" novalidate>
+        <div class="form-group">
+          <label for="tank-name">Tank / Block Name <span class="required">*</span></label>
+          <input type="text" id="tank-name" name="tankName" placeholder="e.g., Block A — Overhead Tank #1" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tank-type">Tank Type</label>
+            <select id="tank-type" name="tankType">
+              <option value="Overhead Tank">Overhead Tank</option>
+              <option value="Underground Sump">Underground Sump</option>
+              <option value="Borewell Storage">Borewell Storage</option>
+              <option value="Fire Reserve Tank">Fire Reserve Tank</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="capacity">Capacity</label>
+            <input type="text" id="capacity" name="capacity" placeholder="e.g., 25,000 L" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cleaning-method">Cleaning Method</label>
+          <select id="cleaning-method" name="cleaningMethod">
+            <option value="Full Sanitization">Full Sanitization</option>
+            <option value="High-Pressure Jetting">High-Pressure Jetting</option>
+            <option value="Chlorination & Disinfection">Chlorination &amp; Disinfection</option>
+            <option value="Vacuum Desludging">Vacuum Desludging</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="scheduled-date">Scheduled Date <span class="required">*</span></label>
+            <input type="date" id="scheduled-date" name="scheduledDate" required />
+          </div>
+          <div class="form-group">
+            <label for="time-window">Time Window</label>
+            <select id="time-window" name="timeWindow">
+              <option value="Morning (7–11 AM)">Morning (7–11 AM)</option>
+              <option value="Midday (11 AM–3 PM)">Midday (11 AM–3 PM)</option>
+              <option value="Afternoon (3–7 PM)">Afternoon (3–7 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="assigned-crew">Assigned Crew / Vendor</label>
+          <input type="text" id="assigned-crew" name="assignedCrew" placeholder="e.g., AquaClean Services" />
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes / Shutoff Notice</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="e.g., Water supply paused for Block A from 8 AM to 11 AM..."></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Schedule Cleaning</button>
+      </form>
+    </section>
+
+    <section class="card list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Cleaning Schedules</h2>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="Search tank, crew, or notes..." aria-label="Search schedules" />
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="All">All Statuses</option>
+            <option value="Scheduled">Scheduled</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <select id="filter-type" aria-label="Filter by tank type">
+            <option value="All">All Tank Types</option>
+            <option value="Overhead Tank">Overhead Tank</option>
+            <option value="Underground Sump">Underground Sump</option>
+            <option value="Borewell Storage">Borewell Storage</option>
+            <option value="Fire Reserve Tank">Fire Reserve Tank</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="schedules-list" class="schedules-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
